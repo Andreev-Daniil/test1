@@ -1,0 +1,75 @@
+=== load data ===
+      source  ccy   zero_pct      mean       std   kurtosis  n_obs
+0   cbr_asof  USD   2.834646  0.000037  0.013297  19.736304   1270
+1   cbr_asof  EUR   2.834646  0.000006  0.013705  16.730731   1270
+2  moex_asof  USD  31.338583  0.000149  0.011632  50.207263   1270
+3  moex_asof  EUR  31.338583  0.000045  0.011669  47.582929   1270
+FX_SOURCE: cbr_asof
+=== §5 both sources ===
+VaR horizons:   0%|          | 0/2 [00:00<?, ?it/s]
+MC h=1:   0%|          | 0/16 [00:00<?, ?it/s][A
+MC h=1:   6%|▋         | 1/16 [00:49<12:24, 49.62s/it][A
+MC h=1:  31%|███▏      | 5/16 [00:54<01:32,  8.40s/it][A
+                                                      [AVaR horizons:  50%|█████     | 1/2 [00:54<00:54, 54.64s/it]
+MC h=10:   0%|          | 0/16 [00:00<?, ?it/s][A
+MC h=10:   6%|▋         | 1/16 [07:35<1:53:48, 455.26s/it][A
+MC h=10:  19%|█▉        | 3/16 [08:54<31:56, 147.41s/it]  [A
+                                                        [AVaR horizons: 100%|██████████| 2/2 [09:50<00:00, 337.60s/it]VaR horizons: 100%|██████████| 2/2 [09:50<00:00, 295.16s/it]
+cbr_asof    horizon   segment        VaR_99       ES_97_5       mean_pnl       std_pnl
+0        1     total  5.563317e+06  5.545304e+06   31413.589162  1.978159e+06
+1        1     bonds  6.944640e+05  8.675542e+05    3153.911499  3.703296e+05
+2        1  equities  3.556646e+05  3.570262e+05    6187.660835  1.531308e+05
+3        1        fx  5.510771e+06  5.442122e+06   22072.016829  1.930815e+06
+4       10     total  5.631389e+06  5.644836e+06   38906.815335  2.011568e+06
+5       10     bonds  2.539280e+06  3.038189e+06   12821.661250  1.283608e+06
+6       10  equities  1.119500e+06  1.133812e+06   56380.254563  4.938944e+05
+7       10        fx  1.366029e+07  1.378174e+07  251851.461387  6.100645e+06
+VaR horizons:   0%|          | 0/2 [00:00<?, ?it/s]
+MC h=1:   0%|          | 0/16 [00:00<?, ?it/s][A
+MC h=1:   6%|▋         | 1/16 [00:39<09:52, 39.52s/it][A
+MC h=1:  19%|█▉        | 3/16 [00:40<02:19, 10.77s/it][A
+MC h=1:  25%|██▌       | 4/16 [00:42<01:29,  7.50s/it][A
+MC h=1:  31%|███▏      | 5/16 [00:45<01:07,  6.16s/it][A
+MC h=1:  38%|███▊      | 6/16 [00:47<00:47,  4.72s/it][A
+MC h=1:  44%|████▍     | 7/16 [00:50<00:37,  4.18s/it][A
+                                                      [AVaR horizons:  50%|█████     | 1/2 [00:50<00:50, 50.67s/it]
+MC h=10:   0%|          | 0/16 [00:00<?, ?it/s][A
+MC h=10:   6%|▋         | 1/16 [07:59<1:59:52, 479.50s/it][A
+MC h=10:  19%|█▉        | 3/16 [08:00<27:00, 124.69s/it]  [A
+MC h=10:  94%|█████████▍| 15/16 [08:33<00:19, 19.32s/it][A
+                                                        [AVaR horizons: 100%|██████████| 2/2 [09:25<00:00, 323.46s/it]VaR horizons: 100%|██████████| 2/2 [09:25<00:00, 282.54s/it]
+moex_asof    horizon   segment        VaR_99       ES_97_5       mean_pnl       std_pnl
+0        1     total  4.703468e+06  4.829258e+06   44072.095486  1.754691e+06
+1        1     bonds  6.944640e+05  8.675542e+05    3153.911499  3.703296e+05
+2        1  equities  3.556646e+05  3.570262e+05    6187.660835  1.531308e+05
+3        1        fx  4.635671e+06  4.734032e+06   34730.523152  1.696681e+06
+4       10     total  4.893580e+06  4.870279e+06   49633.055966  1.788445e+06
+5       10     bonds  2.539280e+06  3.038189e+06   12821.661250  1.283608e+06
+6       10  equities  1.119500e+06  1.133812e+06   56380.254563  4.938944e+05
+7       10        fx  1.140904e+07  1.163351e+07  361136.522838  5.344739e+06
+VaR horizons:   0%|          | 0/2 [00:00<?, ?it/s]
+MC h=1:   0%|          | 0/16 [00:00<?, ?it/s][A
+MC h=1:   6%|▋         | 1/16 [00:46<11:31, 46.13s/it][A
+MC h=1:  12%|█▎        | 2/16 [00:49<04:55, 21.12s/it][A
+MC h=1:  25%|██▌       | 4/16 [00:53<01:49,  9.16s/it][A
+                                                      [AVaR horizons:  50%|█████     | 1/2 [00:54<00:54, 54.13s/it]
+MC h=10:   0%|          | 0/16 [00:00<?, ?it/s][A
+MC h=10:   6%|▋         | 1/16 [08:13<2:03:15, 493.01s/it][A
+MC h=10:  25%|██▌       | 4/16 [08:34<19:48, 99.06s/it]   [A
+                                                       [AVaR horizons: 100%|██████████| 2/2 [09:29<00:00, 325.68s/it]VaR horizons: 100%|██████████| 2/2 [09:29<00:00, 284.95s/it]
+final risk_report saved
+=== §6 backtest ===
+Rolling VaR: 253 дней, n_sim=5000, workers=16
+Rolling VaR (253 days, 16 workers):   0%|          | 0/253 [00:00<?, ?it/s]Rolling VaR (253 days, 16 workers):   0%|          | 1/253 [03:51<16:14:22, 231.99s/it]Rolling VaR (253 days, 16 workers):   1%|          | 2/253 [05:44<11:16:42, 161.76s/it]Rolling VaR (253 days, 16 workers):   8%|▊         | 19/253 [05:51<42:39, 10.94s/it]   Rolling VaR (253 days, 16 workers):   8%|▊         | 20/253 [05:51<39:31, 10.18s/it]Rolling VaR (253 days, 16 workers):   8%|▊         | 21/253 [05:57<37:41,  9.75s/it]Rolling VaR (253 days, 16 workers):   9%|▉         | 23/253 [06:04<32:23,  8.45s/it]Rolling VaR (253 days, 16 workers):  10%|▉         | 25/253 [06:25<33:45,  8.88s/it]Rolling VaR (253 days, 16 workers):  10%|█         | 26/253 [06:43<38:37, 10.21s/it]Rolling VaR (253 days, 16 workers):  11%|█         | 28/253 [07:15<44:54, 11.98s/it]Rolling VaR (253 days, 16 workers):  12%|█▏        | 30/253 [08:59<1:27:33, 23.56s/it]Rolling VaR (253 days, 16 workers):  13%|█▎        | 33/253 [10:45<1:43:03, 28.11s/it]Rolling VaR (253 days, 16 workers):  19%|█▊        | 47/253 [10:45<27:08,  7.90s/it]  Rolling VaR (253 days, 16 workers):  19%|█▊        | 47/253 [11:04<27:08,  7.90s/it]Rolling VaR (253 days, 16 workers):  19%|█▉        | 48/253 [11:39<37:43, 11.04s/it]Rolling VaR (253 days, 16 workers):  20%|█▉        | 50/253 [12:48<50:21, 14.89s/it]Rolling VaR (253 days, 16 workers):  20%|██        | 51/253 [12:52<46:21, 13.77s/it]Rolling VaR (253 days, 16 workers):  23%|██▎       | 58/253 [13:24<29:30,  9.08s/it]Rolling VaR (253 days, 16 workers):  23%|██▎       | 59/253 [14:28<46:07, 14.26s/it]Rolling VaR (253 days, 16 workers):  27%|██▋       | 68/253 [14:30<20:07,  6.53s/it]Rolling VaR (253 days, 16 workers):  27%|██▋       | 69/253 [15:37<34:55, 11.39s/it]Rolling VaR (253 days, 16 workers):  28%|██▊       | 70/253 [16:34<49:00, 16.07s/it]Rolling VaR (253 days, 16 workers):  30%|███       | 76/253 [18:37<53:29, 18.13s/it]Rolling VaR (253 days, 16 workers):  34%|███▍      | 86/253 [19:08<28:24, 10.21s/it]Rolling VaR (253 days, 16 workers):  36%|███▌      | 91/253 [21:15<38:46, 14.36s/it]Rolling VaR (253 days, 16 workers):  36%|███▋      | 92/253 [21:43<41:11, 15.35s/it]Rolling VaR (253 days, 16 workers):  40%|███▉      | 101/253 [23:08<31:39, 12.50s/it]Rolling VaR (253 days, 16 workers):  45%|████▍     | 113/253 [23:36<17:47,  7.63s/it]Rolling VaR (253 days, 16 workers):  45%|████▌     | 114/253 [23:53<18:50,  8.13s/it]Rolling VaR (253 days, 16 workers):  45%|████▌     | 115/253 [24:35<24:23, 10.61s/it]Rolling VaR (253 days, 16 workers):  46%|████▌     | 116/253 [26:08<41:38, 18.24s/it]Rolling VaR (253 days, 16 workers):  50%|████▉     | 126/253 [26:21<18:05,  8.55s/it]Rolling VaR (253 days, 16 workers):  51%|█████     | 128/253 [27:53<28:45, 13.80s/it]Rolling VaR (253 days, 16 workers):  52%|█████▏    | 132/253 [28:03<21:18, 10.56s/it]Rolling VaR (253 days, 16 workers):  53%|█████▎    | 133/253 [28:33<24:47, 12.39s/it]Rolling VaR (253 days, 16 workers):  55%|█████▌    | 140/253 [28:51<14:27,  7.68s/it]Rolling VaR (253 days, 16 workers):  56%|█████▌    | 142/253 [29:56<21:39, 11.71s/it]Rolling VaR (253 days, 16 workers):  57%|█████▋    | 143/253 [30:01<20:20, 11.10s/it]Rolling VaR (253 days, 16 workers):  58%|█████▊    | 146/253 [30:13<15:45,  8.84s/it]Rolling VaR (253 days, 16 workers):  58%|█████▊    | 148/253 [30:34<16:13,  9.27s/it]Rolling VaR (253 days, 16 workers):  59%|█████▉    | 149/253 [30:38<14:36,  8.43s/it]Rolling VaR (253 days, 16 workers):  60%|█████▉    | 151/253 [31:53<28:36, 16.83s/it]Rolling VaR (253 days, 16 workers):  60%|██████    | 153/253 [32:28<28:20, 17.00s/it]Rolling VaR (253 days, 16 workers):  63%|██████▎   | 160/253 [32:43<12:41,  8.19s/it]Rolling VaR (253 days, 16 workers):  64%|██████▍   | 162/253 [34:57<29:49, 19.66s/it]Rolling VaR (253 days, 16 workers):  68%|██████▊   | 172/253 [36:57<20:30, 15.19s/it]Rolling VaR (253 days, 16 workers):  71%|███████   | 179/253 [37:26<13:42, 11.11s/it]Rolling VaR (253 days, 16 workers):  72%|███████▏  | 182/253 [37:26<10:45,  9.10s/it]Rolling VaR (253 days, 16 workers):  73%|███████▎  | 185/253 [37:53<10:17,  9.08s/it]Rolling VaR (253 days, 16 workers):  74%|███████▍  | 187/253 [39:18<16:03, 14.61s/it]Rolling VaR (253 days, 16 workers):  77%|███████▋  | 194/253 [39:52<09:59, 10.16s/it]Rolling VaR (253 days, 16 workers):  78%|███████▊  | 198/253 [40:41<09:52, 10.77s/it]Rolling VaR (253 days, 16 workers):  80%|███████▉  | 202/253 [40:54<07:21,  8.67s/it]Rolling VaR (253 days, 16 workers):  80%|████████  | 203/253 [41:38<09:51, 11.83s/it]Rolling VaR (253 days, 16 workers):  81%|████████  | 204/253 [42:31<13:33, 16.59s/it]Rolling VaR (253 days, 16 workers):  84%|████████▍ | 213/253 [43:44<07:41, 11.54s/it]Rolling VaR (253 days, 16 workers):  85%|████████▌ | 216/253 [44:10<06:43, 10.90s/it]Rolling VaR (253 days, 16 workers):  86%|████████▌ | 218/253 [44:34<06:28, 11.09s/it]Rolling VaR (253 days, 16 workers):  87%|████████▋ | 221/253 [44:41<04:38,  8.70s/it]Rolling VaR (253 days, 16 workers):  88%|████████▊ | 223/253 [45:16<05:15, 10.51s/it]Rolling VaR (253 days, 16 workers):  90%|█████████ | 228/253 [47:39<07:34, 18.18s/it]Rolling VaR (253 days, 16 workers):  94%|█████████▎| 237/253 [48:08<02:45, 10.37s/it]Rolling VaR (253 days, 16 workers):  94%|█████████▍| 238/253 [48:28<02:46, 11.08s/it]Rolling VaR (253 days, 16 workers):  96%|█████████▌| 242/253 [48:50<01:43,  9.43s/it]Rolling VaR (253 days, 16 workers):  97%|█████████▋| 246/253 [49:09<00:56,  8.00s/it]Rolling VaR (253 days, 16 workers): 100%|█████████▉| 252/253 [49:21<00:05,  5.67s/it]Rolling VaR (253 days, 16 workers): 100%|██████████| 253/253 [49:30<00:00,  5.88s/it]Rolling VaR (253 days, 16 workers): 100%|██████████| 253/253 [49:30<00:00, 11.74s/it]
+total: 1/253 = 0.4%
+bonds: 1/253 = 0.4%
+equities: 9/253 = 3.6%
+fx: 2/253 = 0.8%
+=== §7 tests ===
+test      Berkowitz_LRdb  Christoffersen_LRcc  Kupiec_LRuc
+segment                                                   
+bonds                0.0               0.2708       0.2708
+equities             0.0               0.0015       0.0015
+fx                   0.0               0.7281       0.7281
+total                0.0               0.2708       0.2708
+DONE

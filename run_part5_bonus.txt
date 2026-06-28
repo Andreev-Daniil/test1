@@ -1,0 +1,21 @@
+   type    SECID  strike  market  model        iv   T_years       r         error
+0  CALL  BR71BG5    71.0    3.66   3.66  0.377784  0.115068  0.1849 -3.799183e-12
+1   PUT  BR72BS5    72.0    4.04   4.04  0.384017  0.115068  0.1849  1.421085e-14
+
+                      variant   price_rub    vs_plain   vs_market
+0                       plain  873.715278    0.000000   -5.194722
+1    putable (put 01.01.2026)  989.846747  116.131469  110.936747
+2  callable (call 01.01.2026)  900.345663   26.630384   21.435663
+3                      market  878.910000    5.194722    0.000000
+
+## Модификация основного кода для инструментов из доп. портфелей
+
+1. **`pricing.price_instrument()`** — добавить типы:
+   - `futures_option`: Black-76 по F, K, T, σ; базовый актив — фьючерс Brent.
+   - `putable_bond` / `callable_bond`: backward induction на денежных потоках с датой опциона.
+
+2. **`factor_simulation.py`** — расширить вектор факторов:
+   - implied vol surface (или ATM σ Brent) как GARCH/t-фактор;
+   - для embedded options — те же RATE_PC, что и для plain ОФЗ.
+
+3. **`portfolio_risk

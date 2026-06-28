@@ -55,6 +55,30 @@ def discount_factors(curve: dict, taus, method: str = "linear") -> np.ndarray:
     return (1.0 + z) ** (-taus)
 
 
+def load_rate_pca_loadings(path: str = "risk_factors_output/rate_pca_loadings.csv") -> pd.DataFrame:
+    """Нагрузки PCA кривой ставок (строки — теноры, столбцы PC1–PC3)."""
+    ld = pd.read_csv(path, index_col=0)
+    return ld.loc[[f"{t}y" for t in TENORS], ["PC1", "PC2", "PC3"]].astype(float)
+
+
+def pcs_to_curve(base_curve: dict, delta_pcs: np.ndarray,
+                 loadings: pd.DataFrame = None) -> dict:
+    """Восстановить кривую ZCYC после сдвига главных компонент (б.п./день).
+
+    delta_pcs — вектор приращений [RATE_PC1, RATE_PC2, RATE_PC3] в б.п.
+    Изменение ставки на теноре t: loadings.loc[t] @ delta_pcs / 100 (перевод б.п. → %).
+    """
+    if loadings is None:
+        loadings = load_rate_pca_loadings()
+    delta = np.asarray(delta_pcs, dtype=float).ravel()[:3]
+    out = {}
+    for tenor in TENORS:
+        row_key = f"{tenor}y"
+        shift_pct = float(loadings.loc[row_key].values @ delta) / 100.0
+        out[tenor] = float(base_curve[tenor]) + shift_pct
+    return out
+
+
 # облигации
 def _nominal(ofz_id: str, cashflows: pd.DataFrame) -> float:
     """Номинал выпуска (руб.) из платежа погашения (type='amortization'); если такого
@@ -180,15 +204,22 @@ def price_instrument(instrument: dict, risk_factors: dict, prev_prices: dict = N
 
 
 # портфель и ребалансировка
+def _instrument_notional(spec: dict, capital: float) -> float:
+    """Рублёвый номинал позиции: rub_notional или weight * capital."""
+    if "rub_notional" in spec:
+        return float(spec["rub_notional"])
+    return float(spec["weight"]) * capital
+
+
 def build_holdings(portfolio_spec: dict, prev_day_prices: dict, capital: float) -> dict:
     """Количество единиц каждого инструмента по ценам t-1."""
     holdings = {}
     for ofz_id, spec in portfolio_spec["bonds"].items():
-        holdings[ofz_id] = spec["weight"] * capital / prev_day_prices[ofz_id]
+        holdings[ofz_id] = _instrument_notional(spec, capital) / prev_day_prices[ofz_id]
     for tk, spec in portfolio_spec["equities"].items():
-        holdings[tk] = spec["weight"] * capital / prev_day_prices[tk]
+        holdings[tk] = _instrument_notional(spec, capital) / prev_day_prices[tk]
     for ccy, spec in portfolio_spec["fx"].items():
-        holdings[ccy] = spec["rub_notional"] / prev_day_prices[ccy]
+        holdings[ccy] = _instrument_notional(spec, capital) / prev_day_prices[ccy]
     return holdings
 
 
@@ -221,6 +252,27 @@ def historical_prices(market_data: pd.DataFrame, date) -> dict:
     prices = {ofz_id: float(row[ofz_id]) / 100.0 * NOMINAL for ofz_id in OFZ_IDS}
     prices.update({tk: float(row[f"STK_{tk}"]) for tk in STOCK_TICKERS})
     prices.update({ccy: float(row[f"FX_{ccy}"]) for ccy in FX_CURRENCIES})
+    return prices
+
+
+def simulated_prices(asof, base_curve: dict, base_equity: dict, base_fx: dict,
+                     cum_rate_pcs: np.ndarray, cum_equity_ret: dict,
+                     cum_fx_ret: dict, cashflows: pd.DataFrame,
+                     rate_loadings: pd.DataFrame = None) -> dict:
+    """Абсолютные цены инструментов по накопленным факторным приращениям (MC).
+
+    cum_rate_pcs — суммарный вектор RATE_PC1-3 (б.п.) с начала горизонта.
+    cum_equity_ret / cum_fx_ret — накопленные лог-доходности по тикерам/валютам.
+    """
+    curve = pcs_to_curve(base_curve, cum_rate_pcs, rate_loadings)
+    prices = {}
+    for ofz_id in OFZ_IDS:
+        clean_pct, _, _ = price_bond(ofz_id, asof, curve, cashflows)
+        prices[ofz_id] = clean_pct / 100.0 * _nominal(ofz_id, cashflows)
+    for tk in STOCK_TICKERS:
+        prices[tk] = price_equity(base_equity[tk], cum_equity_ret[tk])
+    for ccy in FX_CURRENCIES:
+        prices[ccy] = price_fx(base_fx[ccy], cum_fx_ret[ccy])
     return prices
 
 
@@ -335,11 +387,11 @@ def validate_equity_factor_model(stock_pca: dict, risk_factors: pd.DataFrame,
 
 
 DEFAULT_PORTFOLIO = {
-    "bonds": {ofz_id: {"weight": 0.08} for ofz_id in OFZ_IDS},            # 40%, 5 ОФЗ
-    "equities": {tk: {"weight": 0.03} for tk in STOCK_TICKERS},           # 30%, 10 акций
-    "fx": {"USD": {"rub_notional": 100_000_000.0},                        # ≈30%
+    "bonds": {ofz_id: {"rub_notional": 10_000_000.0} for ofz_id in OFZ_IDS},
+    "equities": {tk: {"rub_notional": 1_000_000.0} for tk in STOCK_TICKERS},
+    "fx": {"USD": {"rub_notional": 100_000_000.0},
            "EUR": {"rub_notional": 100_000_000.0}},
-    "total_rub_capital": 666_666_667.0,
-    "as_of": "2025-12-30",
+    "total_rub_capital": 260_000_000.0,
+    "as_of": "2025-12-02",
     "rebalance": "daily",
 }
